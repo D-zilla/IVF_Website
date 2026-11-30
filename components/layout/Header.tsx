@@ -28,7 +28,7 @@ export function Header({ content }: HeaderProps) {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-black/[0.06] bg-white/95 shadow-[0_1px_12px_rgba(23,37,76,0.06)] backdrop-blur supports-[backdrop-filter]:bg-white/85">
+    <header className="sticky top-0 z-50 border-b border-black/[0.06] bg-white/95 shadow-[0_1px_12px_rgba(15,36,99,0.08)] backdrop-blur supports-[backdrop-filter]:bg-white/85">
       <div className="mx-auto flex h-[68px] max-w-site items-center justify-between gap-6 px-6 sm:h-[86px]">
         <Link href="/" aria-label={`${content.brand.name} home`}>
           <Image
@@ -62,7 +62,7 @@ export function Header({ content }: HeaderProps) {
         <div className="flex items-center gap-2">
           <CtaTag
             href={content.ctaHref}
-            className="inline-flex items-center justify-center rounded-card bg-brand-orange px-5 py-2.5 text-sm font-bold text-white shadow-[0_6px_16px_rgba(239,118,35,0.28)] transition hover:-translate-y-0.5 hover:bg-brand-orangeDark sm:px-[30px] sm:py-[13px] sm:text-base"
+            className="btn-primary !px-5 !py-2.5 !text-sm sm:!px-7 sm:!py-3 sm:!text-[15px]"
           >
             {content.ctaLabel}
           </CtaTag>

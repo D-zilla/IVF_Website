@@ -117,9 +117,19 @@ export interface Stat {
 
 // ---------- home hero ----------
 
+export interface HeroBadge {
+  title: string;
+  text: string;
+}
+
 export interface HeroImageContent {
   eyebrow?: string;
   title: string;
+  /** Short line under the H1 that cycles through these words. */
+  rotatingPrefix?: string;
+  rotatingWords?: string[];
+  /** Small floating cards over the hero photo. */
+  badges?: HeroBadge[];
   description: string;
   stats: Stat[];
   primaryCta: CTAAction;
@@ -167,6 +177,7 @@ export interface SpecialtyCardContent {
 }
 
 export interface SpecialtiesSectionContent {
+  eyebrow?: string;
   heading: string;
   items: SpecialtyCardContent[];
   viewAll?: CTAAction;
@@ -182,6 +193,7 @@ export interface TrustHighlight {
 }
 
 export interface TrustSectionContent {
+  eyebrow?: string;
   heading: string;
   description: string;
   points: string[];
@@ -200,6 +212,7 @@ export interface DoctorCardContent {
 }
 
 export interface DoctorsSectionContent {
+  eyebrow?: string;
   heading: string;
   doctors: DoctorCardContent[];
   viewAll?: CTAAction;
@@ -230,6 +243,7 @@ export interface WhyChooseFeature {
 }
 
 export interface WhyChooseSectionContent {
+  eyebrow?: string;
   heading: string;
   features: WhyChooseFeature[];
 }
@@ -247,6 +261,7 @@ export interface ReviewContent {
 }
 
 export interface ReviewsSectionContent {
+  eyebrow?: string;
   heading: string;
   reviews: ReviewContent[];
 }
@@ -259,6 +274,7 @@ export interface FAQItem {
 }
 
 export interface FAQSectionContent {
+  eyebrow?: string;
   heading: string;
   items: FAQItem[];
 }
@@ -266,6 +282,7 @@ export interface FAQSectionContent {
 // ---------- CTA section ----------
 
 export interface CTASectionContent {
+  eyebrow?: string;
   iconLabel?: string;
   heading: string;
   description: string;
@@ -320,9 +337,23 @@ export interface PageMeta {
   ogImage?: ImageAsset;
 }
 
+export interface ProcessStep {
+  title: string;
+  description: string;
+  tag?: string;
+}
+
+export interface ProcessSectionContent {
+  eyebrow?: string;
+  heading: string;
+  description?: string;
+  steps: ProcessStep[];
+}
+
 export interface HomeContent {
   meta: PageMeta;
   hero: HeroImageContent;
+  process?: ProcessSectionContent;
   specialties: SpecialtiesSectionContent;
   trust: TrustSectionContent;
   doctors: DoctorsSectionContent;

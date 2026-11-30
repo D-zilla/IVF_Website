@@ -7,6 +7,12 @@
   "hero": {
     "eyebrow": "Fertility Service Provider in Kathmandu",
     "title": "Advanced Fertility Solutions for Couples",
+    "rotatingPrefix": "Expert guidance for",
+    "rotatingWords": ["IVF", "ICSI", "IUI", "Fertility testing", "Laparoscopy"],
+    "badges": [
+      { "title": "Personalised plan", "text": "Built around your reports" },
+      { "title": "With you at every step", "text": "From first call to aftercare" }
+    ],
     "description": "Alchemy IVF provides expert fertility consultation, reproductive wellness guidance, gyno support, treatment facilitation and compassionate care for couples on their journey to parenthood — with trusted facilitation and dedicated support at every step.",
     "stats": [
       { "value": "10+", "label": "Years of experience" },
@@ -21,7 +27,35 @@
       "height": 600
     }
   },
+  "process": {
+    "eyebrow": "How it works",
+    "heading": "Your path to parenthood, in four clear steps",
+    "description": "We guide you from the first conversation to aftercare and coordinate with trusted specialists, so you always know what comes next.",
+    "steps": [
+      {
+        "title": "Free consultation",
+        "description": "Share your history in person, on a call or on WhatsApp. We listen first and explain your options in plain words.",
+        "tag": "Step 1"
+      },
+      {
+        "title": "Tests and diagnosis",
+        "description": "We arrange the right fertility tests for both partners and help you understand every report.",
+        "tag": "Step 2"
+      },
+      {
+        "title": "Personalised plan",
+        "description": "Together with specialists, we recommend the treatment that fits your case, such as IUI, IVF or ICSI.",
+        "tag": "Step 3"
+      },
+      {
+        "title": "Treatment and aftercare",
+        "description": "We coordinate appointments, counselling and follow-ups, and stay with you through the two-week wait and beyond.",
+        "tag": "Step 4"
+      }
+    ]
+  },
   "specialties": {
+    "eyebrow": "Our services",
     "heading": "Our Fertility Services",
     "viewAll": { "label": "Explore all treatments", "href": "/treatments" },
     "items": [
@@ -56,6 +90,7 @@
     ]
   },
   "trust": {
+    "eyebrow": "Why Alchemy IVF",
     "heading": "Why Couples Across Nepal Trust Alchemy IVF",
     "description": "We understand that every fertility journey is unique. As a dedicated fertility service provider in Kathmandu, Alchemy IVF offers expert counselling, trusted facilitation and personalised guidance — connecting you with the right specialists and facilities, so you feel informed, supported and confident at every step.",
     "points": [
@@ -76,6 +111,7 @@
     "secondaryCta": { "label": "WhatsApp Call", "href": "https://wa.me/9779828528805" }
   },
   "doctors": {
+    "eyebrow": "The specialists we work with",
     "heading": "Our Experts",
     "viewAll": { "label": "Meet our experts", "href": "/experts" },
     "doctors": [
@@ -138,6 +174,7 @@
     "viewAll": { "label": "View All Patient Stories", "href": "/contact" }
   },
   "whyChoose": {
+    "eyebrow": "Our promise",
     "heading": "Why Choose Alchemy IVF in Kathmandu?",
     "features": [
       {
@@ -163,6 +200,7 @@
     ]
   },
   "reviews": {
+    "eyebrow": "Patient stories",
     "heading": "What Our Patients Say About Alchemy IVF",
     "reviews": [
       {

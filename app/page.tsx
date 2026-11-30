@@ -6,6 +6,8 @@ import { CTASection } from "@/components/sections/CTASection";
 import { DoctorsGrid } from "@/components/sections/DoctorsGrid";
 import { FAQAccordion } from "@/components/sections/FAQAccordion";
 import { HeroImage } from "@/components/sections/HeroImage";
+import { ProcessSection } from "@/components/sections/ProcessSection";
+import { TreatmentMarquee } from "@/components/sections/TreatmentMarquee";
 import { ReviewsCarousel } from "@/components/sections/ReviewsCarousel";
 import { SpecialtiesGrid } from "@/components/sections/SpecialtiesGrid";
 // import { TestimonialVideoGallery } from "@/components/sections/TestimonialVideoGallery"; // section hidden for now
@@ -28,7 +30,9 @@ export default function HomePage() {
   return (
     <>
       <HeroImage content={content.hero} />
+      <TreatmentMarquee />
       <SpecialtiesGrid content={content.specialties} />
+      {content.process && <ProcessSection content={content.process} />}
       <TrustSection content={content.trust} />
       <DoctorsGrid content={content.doctors} />
       {/* Hidden for now — "Real IVF Success Stories From Our Happy Couples" */}

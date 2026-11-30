@@ -1,53 +1,42 @@
-"use client";
-
-import { useState } from "react";
 import type { ReviewsSectionContent } from "@/lib/types";
 import { ReviewCard } from "./ReviewCard";
-import { ChevronLeftIcon, ChevronRightIcon } from "@/components/ui/icons";
 
 export interface ReviewsCarouselProps {
   content: ReviewsSectionContent;
 }
 
+/**
+ * Auto-scrolling wall of reviews. The list is rendered twice for a seamless
+ * loop; the second copy is hidden from assistive tech. It pauses on hover,
+ * and with reduced motion it becomes a plain horizontal scroller.
+ */
 export function ReviewsCarousel({ content }: ReviewsCarouselProps) {
   const reviews = content.reviews;
-  const [start, setStart] = useState(0);
-  const count = reviews.length;
-  const visible = [0, 1, 2].map((i) => reviews[(start + i) % count]);
-
   return (
-    <section aria-labelledby="reviews-heading" className="bg-white py-16">
+    <section aria-labelledby="reviews-heading" className="overflow-hidden bg-gradient-to-b from-white via-brand-orangeBg/60 to-white py-16 sm:py-20">
       <div className="mx-auto max-w-site px-6">
-        <h2
-          id="reviews-heading"
-          className="mx-auto mb-11 max-w-3xl text-center text-[28px] font-bold leading-tight tracking-tight text-brand-navy sm:text-[36px]"
-        >
-          {content.heading}
-        </h2>
-        <div className="flex items-center justify-center gap-[18px]">
-          <button
-            type="button"
-            aria-label="Previous review"
-            onClick={() => setStart((s) => (s - 1 + count) % count)}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-[1.5px] border-brand-orange bg-white text-brand-orange transition hover:bg-brand-orange hover:text-white"
-          >
-            <ChevronLeftIcon className="h-3 w-3 fill-current" aria-hidden="true" />
-          </button>
-          <div className="grid flex-1 grid-cols-1 gap-[22px] md:grid-cols-3">
-            {visible.map((r, i) => (
-              <div key={i} className={i === 0 ? "" : "hidden md:block"}>
-                <ReviewCard review={r} />
-              </div>
-            ))}
-          </div>
-          <button
-            type="button"
-            aria-label="Next review"
-            onClick={() => setStart((s) => (s + 1) % count)}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-[1.5px] border-brand-orange bg-white text-brand-orange transition hover:bg-brand-orange hover:text-white"
-          >
-            <ChevronRightIcon className="h-3 w-3 fill-current" aria-hidden="true" />
-          </button>
+        <div className="mx-auto mb-12 max-w-3xl text-center" data-reveal>
+          {content.eyebrow && <span className="eyebrow">{content.eyebrow}</span>}
+          <h2 id="reviews-heading" className="section-title">
+            {content.heading}
+          </h2>
+        </div>
+      </div>
+      <div className="mask-fade-x motion-reduce:overflow-x-auto" data-reveal>
+        <div className="marquee-track flex w-max animate-marquee-slow py-4">
+          {[0, 1].map((copy) => (
+            <ul
+              key={copy}
+              aria-hidden={copy === 1 || undefined}
+              className={`flex shrink-0 gap-6 pr-6 ${copy === 1 ? "motion-reduce:hidden" : "motion-reduce:pl-6"}`}
+            >
+              {reviews.map((r) => (
+                <li key={`${copy}-${r.author}`} className="w-[300px] shrink-0 sm:w-[360px]">
+                  <ReviewCard review={r} />
+                </li>
+              ))}
+            </ul>
+          ))}
         </div>
       </div>
     </section>

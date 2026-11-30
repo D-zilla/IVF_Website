@@ -14,7 +14,7 @@ function LinkColumn({ column }: { column: FooterColumn }) {
       <ul className="space-y-3 text-[15px]">
         {column.links.map((link) => (
           <li key={link.href}>
-            <Link href={link.href} className="text-[#c4cad8] transition hover:text-white">
+            <Link href={link.href} className="text-[#c3ceef] transition hover:text-white">
               {link.label}
             </Link>
           </li>
@@ -26,7 +26,9 @@ function LinkColumn({ column }: { column: FooterColumn }) {
 
 export function Footer({ content }: FooterProps) {
   return (
-    <footer className="bg-brand-footer pb-8 pt-16 text-white">
+    <footer className="relative isolate overflow-hidden bg-brand-footer pb-8 pt-16 text-white">
+      <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-amber via-brand-orange to-brand-coral" />
+      <span aria-hidden="true" className="pointer-events-none absolute -right-32 -top-32 -z-10 h-96 w-96 rounded-full bg-brand-blue/30 blur-3xl" />
       <div className="mx-auto max-w-site px-6">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1.2fr_1.3fr] lg:gap-10">
           {/* Brand */}
@@ -40,7 +42,7 @@ export function Footer({ content }: FooterProps) {
                 className="mb-5 h-[52px] w-auto brightness-0 invert"
               />
             </Link>
-            <p className="max-w-[280px] text-[15px] leading-relaxed text-[#c4cad8]">{content.description}</p>
+            <p className="max-w-[280px] text-[15px] leading-relaxed text-[#c3ceef]">{content.description}</p>
           </div>
 
           <LinkColumn column={content.quickLinks} />
@@ -71,7 +73,7 @@ export function Footer({ content }: FooterProps) {
                 <div key={phone.value} className="flex items-start gap-3.5">
                   <PhoneFooterIcon className="mt-0.5 h-5 w-5 shrink-0 fill-brand-orange" aria-hidden="true" />
                   <div>
-                    <div className="text-sm text-[#c4cad8]">{phone.label}</div>
+                    <div className="text-sm text-[#c3ceef]">{phone.label}</div>
                     {phone.href ? (
                       <a href={phone.href} className="mt-0.5 block text-[16px] font-bold hover:text-brand-orange">
                         {phone.value}
@@ -86,7 +88,7 @@ export function Footer({ content }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/15 pt-8 text-sm text-[#c4cad8] sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/15 pt-8 text-sm text-[#c3ceef] sm:flex-row">
           <p>
             {content.copyright.replace("All Rights Reserved.", "").trim()} {content.brand.name}. All rights reserved.
           </p>

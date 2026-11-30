@@ -12,15 +12,15 @@ export function FAQAccordion({ content }: FAQAccordionProps) {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <section aria-labelledby="faq-heading" className="bg-white py-16">
+    <section aria-labelledby="faq-heading" className="bg-white py-16 sm:py-20">
       <div className="mx-auto max-w-site px-6">
-        <h2
-          id="faq-heading"
-          className="mx-auto mb-11 max-w-3xl text-center text-[28px] font-bold leading-tight tracking-tight text-brand-navy sm:text-[36px]"
-        >
-          {content.heading}
-        </h2>
-        <div className="mx-auto grid max-w-[860px] grid-cols-1 gap-y-3.5">
+        <div className="mx-auto mb-12 max-w-3xl text-center" data-reveal>
+          <span className="eyebrow">{content.eyebrow ?? "FAQs"}</span>
+          <h2 id="faq-heading" className="section-title">
+            {content.heading}
+          </h2>
+        </div>
+        <div className="mx-auto grid max-w-[860px] grid-cols-1 gap-y-3.5" data-reveal>
           {content.items.map((item, i) => (
             <FaqItem
               key={item.question}
@@ -46,22 +46,32 @@ function FaqItem({
 }) {
   const panelId = useId();
   return (
-    <div className="overflow-hidden rounded-card border border-[#eee] bg-white shadow-[0_3px_12px_rgba(0,0,0,0.05)]">
+    <div
+      className={`overflow-hidden rounded-2xl bg-white ring-1 transition duration-300 ${
+        open
+          ? "shadow-lift ring-brand-orange/40"
+          : "shadow-[0_3px_14px_rgba(15,36,99,0.06)] ring-brand-navy/[0.07] hover:ring-brand-orange/30"
+      }`}
+    >
       <button
         type="button"
         onClick={onToggle}
         aria-expanded={open}
         aria-controls={panelId}
-        className="flex w-full items-center justify-between gap-3.5 px-5 py-[18px] text-left text-base font-bold"
+        className={`flex w-full items-center justify-between gap-3.5 px-6 py-5 text-left text-[16.5px] font-bold transition-colors ${
+          open ? "text-brand-orange" : "text-brand-navy hover:text-brand-orange"
+        }`}
       >
         {item.question}
         <span
-          className={`flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-full border-2 border-brand-orange text-brand-orange transition-transform duration-200 ${
-            open ? "rotate-45" : ""
+          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition duration-300 ${
+            open
+              ? "rotate-45 bg-gradient-to-br from-brand-amber to-brand-orange shadow-glow"
+              : "bg-brand-orangeBg"
           }`}
           aria-hidden="true"
         >
-          <PlusIcon className="h-3 w-3 fill-brand-orange" />
+          <PlusIcon className={`h-3 w-3 ${open ? "fill-white" : "fill-brand-orange"}`} />
         </span>
       </button>
       <div
@@ -71,7 +81,7 @@ function FaqItem({
         style={{ gridTemplateRows: open ? "1fr" : "0fr" }}
       >
         <div className="overflow-hidden">
-          <p className="px-5 pb-5 text-[14.5px] leading-relaxed text-muted">
+          <p className="px-6 pb-6 text-[15px] leading-[1.7] text-muted">
             {item.answer}
           </p>
         </div>

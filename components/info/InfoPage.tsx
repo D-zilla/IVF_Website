@@ -28,7 +28,11 @@ export function InfoPage({ page, children }: { page: InfoPageContent; children?:
   return (
     <>
       {/* Hero */}
-      <section className="bg-brand-orangeBg pb-12 pt-8 sm:pb-16">
+      <section className="bg-warm relative isolate overflow-hidden pb-12 pt-8 sm:pb-16">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+          <span className="absolute -right-24 -top-24 h-[360px] w-[360px] animate-blob rounded-full bg-brand-amber/35 blur-3xl" />
+          <span className="absolute -bottom-40 left-[-60px] h-[300px] w-[300px] animate-blob rounded-full bg-brand-sky/20 blur-3xl [animation-delay:-9s]" />
+        </div>
         <div className="mx-auto max-w-site px-6">
           <nav aria-label="Breadcrumb" className="mb-8 text-sm text-muted">
             <ol className="flex flex-wrap items-center gap-1.5">
@@ -50,11 +54,11 @@ export function InfoPage({ page, children }: { page: InfoPageContent; children?:
           </nav>
 
           <div className="grid gap-10 lg:grid-cols-[1fr_380px] lg:items-start">
-            <div>
-              <p className="mb-4 inline-block rounded-full bg-white px-3 py-1 text-xs font-semibold uppercase tracking-wide text-brand-orange">
+            <div className="animate-fade-up">
+              <p className="eyebrow bg-white/80">
                 {page.eyebrow}
               </p>
-              <h1 className="mb-5 text-[34px] font-extrabold leading-tight text-brand-navy sm:text-[44px]">
+              <h1 className="mb-5 text-[34px] font-extrabold leading-[1.1] tracking-[-0.02em] text-brand-navy sm:text-[48px]">
                 {page.title}
               </h1>
               <p className="mb-8 max-w-[680px] text-[17px] leading-relaxed text-muted">
@@ -63,7 +67,7 @@ export function InfoPage({ page, children }: { page: InfoPageContent; children?:
               <div className="flex flex-wrap gap-4">
                 <a
                   href={BOOKING_URL}
-                  className="inline-flex items-center gap-2.5 rounded-card bg-brand-orange px-6 py-3.5 font-bold text-white shadow-[0_6px_16px_rgba(239,118,35,0.28)] transition hover:-translate-y-0.5 hover:bg-brand-orangeDark"
+                  className="btn-primary"
                 >
                   <CalendarIcon className="h-[18px] w-[18px] fill-white" aria-hidden="true" />
                   Book a free consultation
@@ -72,7 +76,7 @@ export function InfoPage({ page, children }: { page: InfoPageContent; children?:
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 rounded-card bg-white px-6 py-3.5 font-bold text-brand-green shadow-card transition hover:-translate-y-0.5"
+                  className="btn-light !text-brand-green"
                 >
                   <WhatsAppIcon className="h-[18px] w-[18px]" aria-hidden="true" />
                   Ask on WhatsApp
@@ -83,9 +87,9 @@ export function InfoPage({ page, children }: { page: InfoPageContent; children?:
             {page.facts && page.facts.length > 0 && (
               <aside
                 aria-labelledby="facts-heading"
-                className="overflow-hidden rounded-panel bg-white shadow-[0_18px_40px_rgba(23,37,76,0.10)] ring-1 ring-black/[0.04]"
+                className="animate-fade-up overflow-hidden rounded-[20px] bg-white shadow-lift ring-1 ring-black/[0.04] [animation-delay:150ms]"
               >
-                <div className="flex items-center gap-3 bg-gradient-to-r from-brand-navy to-[#22336a] px-6 py-4">
+                <div className="flex items-center gap-3 bg-navy-rich px-6 py-4">
                   <span className="h-6 w-1 rounded-full bg-brand-orange" aria-hidden="true" />
                   <h2 id="facts-heading" className="text-base font-bold tracking-wide text-white">
                     At a glance
@@ -94,7 +98,7 @@ export function InfoPage({ page, children }: { page: InfoPageContent; children?:
                 <dl className="space-y-1 p-3">
                   {page.facts.map((f) => (
                     <div key={f.label} className="flex items-start gap-4 rounded-card px-3 py-3 transition hover:bg-brand-orangeBg">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-orangeBg text-brand-orange">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-amber to-brand-orange text-white shadow-glow">
                         <FactIcon label={f.label} />
                       </span>
                       <div className="min-w-0">
@@ -128,7 +132,7 @@ export function InfoPage({ page, children }: { page: InfoPageContent; children?:
                 <ul className="space-y-2 text-sm">
                   {page.sections.map((s) => (
                     <li key={s.id}>
-                      <a href={`#${s.id}`} className="text-muted hover:text-brand-orange">
+                      <a href={`#${s.id}`} className="block border-l-2 border-transparent pl-3 text-muted transition hover:border-brand-orange hover:text-brand-orange">
                         {s.heading}
                       </a>
                     </li>
@@ -171,21 +175,25 @@ export function InfoPage({ page, children }: { page: InfoPageContent; children?:
       {page.faq && page.faq.items.length > 0 && <FAQAccordion content={page.faq} />}
 
       {related.length > 0 && (
-        <section aria-labelledby="related-heading" className="bg-surface-alt py-14">
+        <section aria-labelledby="related-heading" className="bg-gradient-to-b from-white via-brand-orangeBg/60 to-white py-16">
           <div className="mx-auto max-w-site px-6">
-            <h2 id="related-heading" className="mb-8 text-center text-2xl font-bold sm:text-3xl">
-              Related reading
-            </h2>
+            <div className="mb-10 text-center" data-reveal>
+              <span className="eyebrow">Keep reading</span>
+              <h2 id="related-heading" className="section-title !text-[28px] sm:!text-[36px]">
+                Related reading
+              </h2>
+            </div>
             <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {related.map((r) => (
-                <li key={r.path}>
-                  <Link
-                    href={r.path}
-                    className="flex h-full flex-col rounded-card bg-white p-6 shadow-card transition hover:-translate-y-1"
-                  >
+              {related.map((r, i) => (
+                <li
+                  key={r.path}
+                  data-reveal
+                  style={{ "--reveal-delay": `${i * 100}ms` } as React.CSSProperties}
+                >
+                  <Link href={r.path} className="card-lift group flex h-full flex-col p-6">
                     <span className="mb-2 text-lg font-bold text-brand-navy">{r.navLabel}</span>
                     <span className="text-sm leading-relaxed text-muted">{r.cardSummary}</span>
-                    <span className="mt-4 text-sm font-semibold text-brand-orange">Read more →</span>
+                    <span className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-brand-orange">Read more <span aria-hidden="true" className="transition group-hover:translate-x-1">→</span></span>
                   </Link>
                 </li>
               ))}
@@ -205,8 +213,9 @@ export function InfoPage({ page, children }: { page: InfoPageContent; children?:
 
 function Section({ section: s }: { section: InfoSection }) {
   return (
-    <section id={s.id} aria-labelledby={`${s.id}-h`} className="mb-12 scroll-mt-28">
-      <h2 id={`${s.id}-h`} className="mb-4 text-2xl font-bold text-brand-navy sm:text-[28px]">
+    <section id={s.id} aria-labelledby={`${s.id}-h`} className="mb-12 scroll-mt-28" data-reveal>
+      <h2 id={`${s.id}-h`} className="mb-4 flex items-center gap-3 text-2xl font-extrabold tracking-[-0.01em] text-brand-navy sm:text-[30px]">
+        <span aria-hidden="true" className="h-7 w-1.5 shrink-0 rounded-full bg-gradient-to-b from-brand-amber to-brand-orange" />
         {s.heading}
       </h2>
       {s.paragraphs?.map((p, i) => (
@@ -226,12 +235,12 @@ function Section({ section: s }: { section: InfoSection }) {
       {s.steps && (
         <ol className="mb-4 space-y-4">
           {s.steps.map((st, i) => (
-            <li key={i} className="flex gap-4">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-orange font-bold text-white">
+            <li key={i} className="flex gap-4 rounded-2xl p-3 transition hover:bg-brand-orangeBg">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-amber to-brand-orange font-extrabold text-white shadow-glow">
                 {i + 1}
               </span>
               <div>
-                <h3 className="mb-1 text-lg font-bold text-ink">{st.title}</h3>
+                <h3 className="mb-1 text-lg font-bold text-brand-navy">{st.title}</h3>
                 <p className="text-[16px] leading-relaxed text-muted">
                   <RichText text={st.text} />
                 </p>
@@ -241,13 +250,13 @@ function Section({ section: s }: { section: InfoSection }) {
         </ol>
       )}
       {s.table && (
-        <div className="mb-4 overflow-x-auto rounded-card border border-[#eee]">
+        <div className="mb-4 overflow-x-auto rounded-2xl ring-1 ring-brand-navy/10">
           <table className="w-full min-w-[520px] border-collapse text-left text-[15px]">
             {s.table.caption && <caption className="p-3 text-left text-sm text-subtle">{s.table.caption}</caption>}
-            <thead className="bg-brand-orangeBg">
+            <thead className="bg-brand-navy">
               <tr>
                 {s.table.columns.map((c) => (
-                  <th key={c} scope="col" className="px-4 py-3 font-semibold text-ink">
+                  <th key={c} scope="col" className="px-4 py-3 font-semibold text-white">
                     {c}
                   </th>
                 ))}
@@ -255,7 +264,7 @@ function Section({ section: s }: { section: InfoSection }) {
             </thead>
             <tbody>
               {s.table.rows.map((row, i) => (
-                <tr key={i} className="border-t border-[#eee] align-top">
+                <tr key={i} className="border-t border-[#eee] align-top transition even:bg-surface-alt hover:bg-brand-orangeBg">
                   {row.map((cell, j) =>
                     j === 0 ? (
                       <th key={j} scope="row" className="px-4 py-3 font-semibold text-ink">
