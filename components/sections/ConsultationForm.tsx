@@ -4,6 +4,7 @@ import { FormEvent, useRef, useState } from "react";
 import type { ConsultationFormContent, ConsultationFormField } from "@/lib/types";
 import { SendIcon, ShieldCheckIcon, PhoneIcon } from "@/components/ui/icons";
 import { Toast, type ToastVariant } from "@/components/ui/Toast";
+import { track } from "@/lib/analytics";
 
 export interface ConsultationFormProps {
   content: ConsultationFormContent;
@@ -77,6 +78,8 @@ export function ConsultationForm({ content, className }: ConsultationFormProps) 
         mode: "no-cors",
         body,
       });
+      // Conversion event. Never include the form's values here.
+      track("generate_lead", { form_name: "consultation", form_location: window.location.pathname });
       handleSuccess();
     } catch {
       setToast({ message: errorMessage, variant: "error" });

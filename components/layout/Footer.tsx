@@ -16,7 +16,7 @@ export function Footer({ content }: FooterProps) {
           <div>
             <Link href="/" aria-label={`${content.brand.name} home`} className="inline-flex">
               <Image
-                src="/images/logo.png"
+                src="/images/logo.webp"
                 alt={content.brand.logoAlt}
                 width={184}
                 height={52}

@@ -60,7 +60,36 @@ export interface WhatsAppContent {
   defaultMessage?: string;
 }
 
+/**
+ * Business facts used only for structured data (JSON-LD) and llms.txt.
+ * Every field is optional: empty values are left out of the output, so fill
+ * them in as the client confirms each fact.
+ */
+export interface BusinessContent {
+  legalName?: string;
+  /** One-paragraph factual summary used by schema and llms.txt. */
+  summary: string;
+  streetAddress?: string;
+  locality: string;
+  region?: string;
+  postalCode?: string;
+  /** ISO 3166-1 alpha-2 country code, e.g. "NP". */
+  countryCode: string;
+  email?: string;
+  geo?: { latitude: number; longitude: number } | null;
+  /** schema.org openingHours strings, e.g. "Mo-Fr 09:00-18:00". */
+  openingHours?: string[];
+  /** Google Maps link for the business. */
+  mapUrl?: string;
+  /** Official profiles: Google Business Profile, Facebook, Instagram, YouTube, etc. */
+  sameAs?: string[];
+  priceRange?: string;
+  areaServed?: string[];
+  services: string[];
+}
+
 export interface SiteContent {
+  business: BusinessContent;
   topBar: TopBarContent;
   header: HeaderContent;
   footer: FooterContent;

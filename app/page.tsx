@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
-import { faqPageSchema } from "@/lib/schema";
+import { expertsSchema, faqPageSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 import { CTASection } from "@/components/sections/CTASection";
 import { DoctorsGrid } from "@/components/sections/DoctorsGrid";
@@ -19,6 +19,10 @@ const content = homeContent as HomeContent;
 export const metadata: Metadata = buildMetadata(content.meta);
 
 const faqSchema = faqPageSchema(content.faq);
+const expertSchema = {
+  "@context": "https://schema.org",
+  "@graph": expertsSchema(content.doctors.doctors),
+};
 
 export default function HomePage() {
   return (
@@ -34,6 +38,7 @@ export default function HomePage() {
       <FAQAccordion content={content.faq} />
       <CTASection content={content.cta} />
       <JsonLd data={faqSchema} id="ld-faq" />
+      <JsonLd data={expertSchema} id="ld-experts" />
     </>
   );
 }

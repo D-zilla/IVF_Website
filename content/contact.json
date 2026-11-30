@@ -8,11 +8,11 @@
     "trust": {
       "badgeLabel": "Trusted by thousands of families",
       "avatars": [
-        { "src": "/images/avatars.png", "alt": "" },
-        { "src": "/images/avatars.png", "alt": "" },
-        { "src": "/images/avatars.png", "alt": "" },
-        { "src": "/images/avatars.png", "alt": "" },
-        { "src": "/images/avatars.png", "alt": "" }
+        { "src": "/images/avatars.webp", "alt": "" },
+        { "src": "/images/avatars.webp", "alt": "" },
+        { "src": "/images/avatars.webp", "alt": "" },
+        { "src": "/images/avatars.webp", "alt": "" },
+        { "src": "/images/avatars.webp", "alt": "" }
       ],
       "rating": "4.84",
       "ratingMax": "5",
@@ -109,7 +109,7 @@
       "Success rates vary by age, diagnosis and treatment plan"
     ],
     "image": {
-      "src": "/images/mother-baby.png",
+      "src": "/images/mother-baby.webp",
       "alt": "Illustration of a mother holding her newborn child"
     }
   }

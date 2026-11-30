@@ -28,7 +28,7 @@ export function Header({ content }: HeaderProps) {
       <div className="mx-auto flex h-[68px] max-w-site items-center justify-between gap-6 px-6 sm:h-[86px]">
         <Link href="/" aria-label={`${content.brand.name} home`}>
           <Image
-            src="/images/logo.png"
+            src="/images/logo.webp"
             alt={content.brand.logoAlt}
             width={184}
             height={50}

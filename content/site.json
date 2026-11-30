@@ -1,4 +1,35 @@
 {
+  "business": {
+    "legalName": "",
+    "summary": "Alchemy IVF is a fertility consultancy in Kathmandu, Nepal. It offers fertility consultation, reproductive wellness guidance, gynaecology support and IVF treatment facilitation, helping couples choose and access the right treatment, including IVF, IUI, ICSI, donor programs and fertility preservation.",
+    "streetAddress": "",
+    "locality": "Kathmandu",
+    "region": "Bagmati",
+    "postalCode": "",
+    "countryCode": "NP",
+    "email": "",
+    "geo": null,
+    "openingHours": [],
+    "mapUrl": "https://share.google/ocE1V7EYVBhtbfaJX",
+    "sameAs": [],
+    "priceRange": "",
+    "areaServed": [
+      "Nepal",
+      "United Arab Emirates"
+    ],
+    "services": [
+      "Fertility consultation",
+      "IVF (in vitro fertilisation)",
+      "IUI (intrauterine insemination)",
+      "ICSI (intracytoplasmic sperm injection)",
+      "Donor egg and donor sperm programs",
+      "Fertility preservation (egg freezing)",
+      "Laparoscopy and hysteroscopy",
+      "Reproductive wellness guidance",
+      "Gynaecology support",
+      "Treatment facilitation for international patients"
+    ]
+  },
   "topBar": {
     "location": "Kathmandu, Nepal",
     "phone": {
