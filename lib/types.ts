@@ -117,19 +117,9 @@ export interface Stat {
 
 // ---------- home hero ----------
 
-export interface HeroBadge {
-  title: string;
-  text: string;
-}
-
 export interface HeroImageContent {
   eyebrow?: string;
   title: string;
-  /** Short line under the H1 that cycles through these words. */
-  rotatingPrefix?: string;
-  rotatingWords?: string[];
-  /** Small floating cards over the hero photo. */
-  badges?: HeroBadge[];
   description: string;
   stats: Stat[];
   primaryCta: CTAAction;

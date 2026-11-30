@@ -8,7 +8,7 @@ html {
 }
 
 body {
-  background-color: theme("colors.surface.DEFAULT");
+  background-color: #fbf7f1;
   color: theme("colors.ink.DEFAULT");
   font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -33,135 +33,102 @@ body {
   }
 }
 
-/* ---------- Brand utilities ---------- */
+/* ---------- Brand utilities (warm editorial) ---------- */
 @layer components {
-  /* Primary CTA: vivid orange gradient, soft glow, light sweep on hover. */
   .btn-primary {
-    @apply relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-pill px-7 py-[13px] text-[15px] font-bold tracking-wide text-white shadow-glow transition duration-300 ease-out;
-    background-image: linear-gradient(120deg, #ff8a2a 0%, #ff6a13 45%, #f24f0c 100%);
-    background-size: 180% 100%;
-    background-position: 0% 50%;
+    @apply inline-flex items-center justify-center gap-2.5 rounded-pill bg-brand-orange px-7 py-3.5 text-[15px] font-semibold text-white transition duration-300 ease-out hover:bg-brand-orangeDark hover:shadow-[0_10px_24px_-10px_rgba(232,84,10,0.6)];
   }
-  .btn-primary::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
-    transform: translateX(-120%);
-    transition: transform 0.7s ease;
-  }
-  .btn-primary:hover {
-    @apply -translate-y-0.5 shadow-glow-lg;
-    background-position: 100% 50%;
-  }
-  .btn-primary:hover::after {
-    transform: translateX(120%);
-  }
-
-  /* Secondary CTA on light backgrounds. */
   .btn-light {
-    @apply inline-flex items-center justify-center gap-2.5 rounded-pill bg-white px-7 py-[13px] text-[15px] font-bold tracking-wide text-brand-navy shadow-[0_6px_20px_rgba(15,36,99,0.1)] ring-1 ring-brand-navy/10 transition duration-300 hover:-translate-y-0.5 hover:shadow-lift hover:ring-brand-orange/40;
+    @apply inline-flex items-center justify-center gap-2.5 rounded-pill border border-brand-navy/20 bg-transparent px-7 py-3.5 text-[15px] font-semibold text-brand-navy transition duration-300 hover:border-brand-navy hover:bg-white;
   }
-
-  /* Secondary CTA on navy backgrounds. */
   .btn-outline-light {
-    @apply inline-flex items-center justify-center gap-2.5 rounded-pill px-7 py-[13px] text-[15px] font-bold tracking-wide text-white ring-[1.5px] ring-inset ring-white/40 transition duration-300 hover:-translate-y-0.5 hover:bg-white hover:text-brand-navy;
+    @apply inline-flex items-center justify-center gap-2.5 rounded-pill border border-white/40 px-7 py-3.5 text-[15px] font-semibold text-white transition duration-300 hover:bg-white hover:text-brand-navy;
+  }
+  .link-arrow {
+    @apply inline-flex items-center gap-2 border-b border-brand-orange/40 pb-1 text-[15px] font-semibold text-brand-navy transition hover:border-brand-orange hover:text-brand-orange;
   }
 
-  /* Small uppercase label above section headings. */
+  /* Small uppercase label with a short rule, above section headings. */
   .eyebrow {
-    @apply mb-4 inline-flex items-center gap-2 rounded-pill bg-brand-orangeBg px-3.5 py-1.5 text-[12px] font-bold uppercase tracking-[0.14em] text-brand-orangeDark ring-1 ring-inset ring-brand-orange/20;
+    @apply mb-5 inline-flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.22em] text-brand-orangeDark;
   }
   .eyebrow::before {
     content: "";
-    @apply h-1.5 w-1.5 rounded-full bg-brand-orange;
+    @apply h-px w-8 bg-brand-orange;
   }
   .eyebrow-dark {
-    @apply mb-4 inline-flex items-center gap-2 rounded-pill bg-white/10 px-3.5 py-1.5 text-[12px] font-bold uppercase tracking-[0.14em] text-brand-amber ring-1 ring-inset ring-white/15;
+    @apply mb-5 inline-flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.22em] text-brand-amber;
   }
   .eyebrow-dark::before {
     content: "";
-    @apply h-1.5 w-1.5 rounded-full bg-brand-amber;
+    @apply h-px w-8 bg-brand-amber;
   }
 
   .section-title {
-    @apply text-[30px] font-extrabold leading-[1.12] tracking-[-0.02em] text-brand-navy sm:text-[42px];
+    @apply font-serif text-[32px] font-normal leading-[1.12] tracking-[-0.015em] text-brand-navy sm:text-[46px];
+  }
+  .display-title {
+    @apply font-serif font-normal tracking-[-0.02em] text-brand-navy;
+  }
+  /* Italic serif accent inside headings. */
+  .accent {
+    @apply font-serif italic text-brand-orange;
   }
 
-  /* Orange gradient text for highlighted words. */
-  .text-gradient {
-    background-image: linear-gradient(100deg, #ff8a2a, #ff5a36 60%, #ff6a13);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  /* Rich navy panel with a soft orange/blue glow and a film-grain overlay. */
   .bg-navy-rich {
     position: relative;
     isolation: isolate;
-    background:
-      radial-gradient(60% 80% at 100% 0%, rgba(30, 79, 224, 0.55) 0%, transparent 60%),
-      radial-gradient(50% 70% at 0% 100%, rgba(255, 106, 19, 0.28) 0%, transparent 60%),
-      linear-gradient(135deg, #091a4d 0%, #0f2463 55%, #13308a 100%);
-  }
-  .grain::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    opacity: 0.18;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background: linear-gradient(160deg, #0f2463 0%, #0a1845 100%);
   }
 
-  /* Warm hero wash. */
   .bg-warm {
-    background:
-      radial-gradient(60% 70% at 85% 10%, rgba(255, 162, 58, 0.35) 0%, transparent 60%),
-      radial-gradient(50% 60% at 0% 100%, rgba(255, 90, 54, 0.16) 0%, transparent 60%),
-      linear-gradient(160deg, #fff7f0 0%, #ffeede 100%);
+    background-color: #f3eadf;
   }
 
-  /* Card that lifts and gains an orange edge on hover. */
   .card-lift {
-    @apply rounded-[18px] bg-white shadow-[0_6px_24px_rgba(15,36,99,0.07)] ring-1 ring-brand-navy/[0.06] transition duration-300 ease-out hover:-translate-y-1.5 hover:shadow-lift hover:ring-brand-orange/30;
+    @apply rounded-[20px] border border-brand-line bg-white transition duration-500 ease-out hover:-translate-y-1 hover:border-brand-orange/40 hover:shadow-[0_24px_48px_-24px_rgba(15,36,99,0.25)];
   }
 
   .mask-fade-x {
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
     mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   }
+
+  .text-gradient {
+    @apply text-brand-orange;
+  }
 }
 
-/* ---------- Scroll reveal ----------
-   Only hidden when JS has run (html.js), so content is always visible to
+/* ---------- Scroll reveal (gentle) ----------
+   Only hidden once JS has run (html.js), so content stays visible to
    crawlers and no-JS visitors. */
 .js [data-reveal] {
   opacity: 0;
-  transform: translateY(28px);
+  transform: translateY(16px);
   transition:
-    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: var(--reveal-delay, 0ms);
 }
-.js [data-reveal="left"] {
-  transform: translateX(-32px);
-}
-.js [data-reveal="right"] {
-  transform: translateX(32px);
-}
 .js [data-reveal="zoom"] {
-  transform: scale(0.94);
+  transform: scale(0.98);
 }
 .js [data-reveal].is-visible {
   opacity: 1;
   transform: none;
 }
 
-.marquee-track:hover {
-  animation-play-state: paused;
+/* Slow zoom on hero/editorial photos. */
+@keyframes slow-zoom {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.slow-zoom {
+  animation: slow-zoom 2.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -178,8 +145,5 @@ body {
   .js [data-reveal] {
     opacity: 1;
     transform: none;
-  }
-  .marquee-track {
-    animation: none !important;
   }
 }

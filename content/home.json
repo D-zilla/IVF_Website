@@ -7,12 +7,6 @@
   "hero": {
     "eyebrow": "Fertility Service Provider in Kathmandu",
     "title": "Advanced Fertility Solutions for Couples",
-    "rotatingPrefix": "Expert guidance for",
-    "rotatingWords": ["IVF", "ICSI", "IUI", "Fertility testing", "Laparoscopy"],
-    "badges": [
-      { "title": "Personalised plan", "text": "Built around your reports" },
-      { "title": "With you at every step", "text": "From first call to aftercare" }
-    ],
     "description": "Alchemy IVF provides expert fertility consultation, reproductive wellness guidance, gyno support, treatment facilitation and compassionate care for couples on their journey to parenthood — with trusted facilitation and dedicated support at every step.",
     "stats": [
       { "value": "10+", "label": "Years of experience" },

@@ -12,15 +12,15 @@ export function FAQAccordion({ content }: FAQAccordionProps) {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <section aria-labelledby="faq-heading" className="bg-white py-16 sm:py-20">
-      <div className="mx-auto max-w-site px-6">
-        <div className="mx-auto mb-12 max-w-3xl text-center" data-reveal>
+    <section aria-labelledby="faq-heading" className="bg-white py-20 sm:py-28">
+      <div className="mx-auto grid max-w-site gap-12 px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+        <div data-reveal>
           <span className="eyebrow">{content.eyebrow ?? "FAQs"}</span>
           <h2 id="faq-heading" className="section-title">
             {content.heading}
           </h2>
         </div>
-        <div className="mx-auto grid max-w-[860px] grid-cols-1 gap-y-3.5" data-reveal>
+        <div className="border-t border-brand-navy/15" data-reveal>
           {content.items.map((item, i) => (
             <FaqItem
               key={item.question}
@@ -46,28 +46,18 @@ function FaqItem({
 }) {
   const panelId = useId();
   return (
-    <div
-      className={`overflow-hidden rounded-2xl bg-white ring-1 transition duration-300 ${
-        open
-          ? "shadow-lift ring-brand-orange/40"
-          : "shadow-[0_3px_14px_rgba(15,36,99,0.06)] ring-brand-navy/[0.07] hover:ring-brand-orange/30"
-      }`}
-    >
+    <div className="border-b border-brand-navy/15">
       <button
         type="button"
         onClick={onToggle}
         aria-expanded={open}
         aria-controls={panelId}
-        className={`flex w-full items-center justify-between gap-3.5 px-6 py-5 text-left text-[16.5px] font-bold transition-colors ${
-          open ? "text-brand-orange" : "text-brand-navy hover:text-brand-orange"
-        }`}
+        className="flex w-full items-center justify-between gap-6 py-6 text-left font-serif text-[20px] leading-snug text-brand-navy transition-colors hover:text-brand-orange"
       >
         {item.question}
         <span
-          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition duration-300 ${
-            open
-              ? "rotate-45 bg-gradient-to-br from-brand-amber to-brand-orange shadow-glow"
-              : "bg-brand-orangeBg"
+          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition duration-500 ${
+            open ? "rotate-45 border-brand-orange bg-brand-orange" : "border-brand-navy/20"
           }`}
           aria-hidden="true"
         >
@@ -77,11 +67,11 @@ function FaqItem({
       <div
         id={panelId}
         role="region"
-        className="grid transition-all duration-300 ease-in-out"
+        className="grid transition-all duration-500 ease-out"
         style={{ gridTemplateRows: open ? "1fr" : "0fr" }}
       >
         <div className="overflow-hidden">
-          <p className="px-6 pb-6 text-[15px] leading-[1.7] text-muted">
+          <p className="max-w-[620px] pb-7 text-[16px] leading-[1.75] text-muted">
             {item.answer}
           </p>
         </div>

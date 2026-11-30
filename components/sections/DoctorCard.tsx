@@ -11,22 +11,18 @@ export function DoctorCard({ doctor }: DoctorCardProps) {
   const wrapperProps = doctor.href ? { href: doctor.href } : {};
 
   return (
-    <Wrapper {...wrapperProps} className="group block text-center">
-      <div className="relative mx-auto mb-4 h-[150px] w-[150px] rounded-full bg-[conic-gradient(from_180deg,#ff6a13,#ffa23a,#1e4fe0,#ff5a36,#ff6a13)] p-[3px] shadow-[0_10px_26px_rgba(15,36,99,0.18)] transition duration-500 group-hover:-translate-y-1.5 group-hover:shadow-glow-lg sm:h-[175px] sm:w-[175px]">
-        <div className="relative h-full w-full overflow-hidden rounded-full ring-4 ring-white">
+    <Wrapper {...wrapperProps} className="group block">
+      <div className="relative mb-5 aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[20px] bg-brand-sand">
         <Image
           src={doctor.image.src}
           alt={doctor.image.alt}
           fill
-          sizes="175px"
-          className="object-cover transition duration-700 group-hover:scale-110"
+          sizes="(min-width: 1024px) 270px, 50vw"
+          className="object-cover transition duration-[1.2s] ease-out group-hover:scale-105"
         />
-        </div>
       </div>
-      <div className="text-base font-bold text-brand-navy transition group-hover:text-brand-orange">
-        {doctor.name}
-      </div>
-      <div className="mt-0.5 text-[14px] leading-snug text-muted">{doctor.title}</div>
+      <div className="font-serif text-[20px] leading-snug text-brand-navy">{doctor.name}</div>
+      <div className="mt-2 inline-block rounded-pill bg-brand-orangeBg px-3 py-1 text-[12.5px] font-medium leading-snug text-brand-orangeDark">{doctor.title}</div>
     </Wrapper>
   );
 }

@@ -8,48 +8,37 @@ export interface WhyChooseSectionProps {
 
 export function WhyChooseSection({ content }: WhyChooseSectionProps) {
   return (
-    <section aria-labelledby="why-choose-heading" className="bg-white py-10 sm:py-14">
+    <section aria-labelledby="why-choose-heading" className="bg-navy-rich py-20 text-white sm:py-28">
       <div className="mx-auto max-w-site px-6">
-        <div className="bg-navy-rich grain overflow-hidden rounded-[28px] px-7 py-12 text-white md:px-12 md:py-[64px]">
-          <div className="mb-12 text-center" data-reveal>
-            {content.eyebrow && <span className="eyebrow-dark">{content.eyebrow}</span>}
-            <h2
-              id="why-choose-heading"
-              className="text-[30px] font-extrabold leading-[1.12] tracking-[-0.02em] sm:text-[40px]"
-            >
-              {content.heading}
-            </h2>
-          </div>
-          <ul className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {content.features.map((f, i) => (
-              <li
-                key={f.title}
-                data-reveal
-                style={{ "--reveal-delay": `${i * 110}ms` } as React.CSSProperties}
-                className="group rounded-[18px] p-5 text-center ring-1 ring-inset ring-white/10 transition duration-300 hover:-translate-y-1 hover:bg-white/[0.06] hover:ring-white/25"
-              >
-                {f.iconSrc ? (
-                  <Image
-                    src={f.iconSrc}
-                    alt=""
-                    width={46}
-                    height={54}
-                    sizes="46px"
-                    className="mx-auto mb-4 h-[54px] w-[46px]"
-                  />
-                ) : (
-                  <span className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/20 transition duration-500 group-hover:bg-gradient-to-br group-hover:from-brand-amber group-hover:to-brand-orange">
-                    <FeatureIcon name={f.icon ?? "care"} className="h-8 w-8 text-brand-amber transition group-hover:text-white" />
-                  </span>
-                )}
-                <h3 className="mb-2 text-[17px] font-bold">{f.title}</h3>
-                {f.description && (
-                  <p className="text-sm leading-snug text-[#c9d5ff]">{f.description}</p>
-                )}
-              </li>
-            ))}
-          </ul>
+        <div className="mb-16 max-w-2xl" data-reveal>
+          {content.eyebrow && <span className="eyebrow-dark">{content.eyebrow}</span>}
+          <h2
+            id="why-choose-heading"
+            className="font-serif text-[32px] font-normal leading-[1.12] tracking-[-0.015em] sm:text-[46px]"
+          >
+            {content.heading}
+          </h2>
         </div>
+        <ul className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-white/15">
+          {content.features.map((f, i) => (
+            <li
+              key={f.title}
+              data-reveal
+              style={{ "--reveal-delay": `${i * 120}ms` } as React.CSSProperties}
+              className="lg:px-8 lg:first:pl-0 lg:last:pr-0"
+            >
+              {f.iconSrc ? (
+                <Image src={f.iconSrc} alt="" width={40} height={40} sizes="40px" className="mb-6 h-10 w-10" />
+              ) : (
+                <FeatureIcon name={f.icon ?? "care"} className="mb-6 h-9 w-9 text-brand-amber" />
+              )}
+              <h3 className="mb-3 font-serif text-[22px] leading-snug">{f.title}</h3>
+              {f.description && (
+                <p className="text-[15px] leading-[1.7] text-white/70">{f.description}</p>
+              )}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

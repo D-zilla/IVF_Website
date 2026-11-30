@@ -10,7 +10,7 @@ export interface FooterProps {
 function LinkColumn({ column }: { column: FooterColumn }) {
   return (
     <nav aria-label={column.title}>
-      <h2 className="mb-5 text-base font-bold tracking-wide text-white">{column.title}</h2>
+      <h2 className="mb-5 font-serif text-[19px] font-normal text-white">{column.title}</h2>
       <ul className="space-y-3 text-[15px]">
         {column.links.map((link) => (
           <li key={link.href}>
@@ -27,8 +27,6 @@ function LinkColumn({ column }: { column: FooterColumn }) {
 export function Footer({ content }: FooterProps) {
   return (
     <footer className="relative isolate overflow-hidden bg-brand-footer pb-8 pt-16 text-white">
-      <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-amber via-brand-orange to-brand-coral" />
-      <span aria-hidden="true" className="pointer-events-none absolute -right-32 -top-32 -z-10 h-96 w-96 rounded-full bg-brand-blue/30 blur-3xl" />
       <div className="mx-auto max-w-site px-6">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1.2fr_1.3fr] lg:gap-10">
           {/* Brand */}
@@ -49,7 +47,7 @@ export function Footer({ content }: FooterProps) {
           <LinkColumn column={content.services} />
 
           <div>
-            <h2 className="mb-5 text-base font-bold tracking-wide text-white">{content.contact.title}</h2>
+            <h2 className="mb-5 font-serif text-[19px] font-normal text-white">{content.contact.title}</h2>
             <div className="flex flex-col gap-5">
               <div className="flex items-start gap-3.5">
                 <BuildingIcon className="mt-0.5 h-5 w-5 shrink-0 fill-brand-orange" aria-hidden="true" />

@@ -28,11 +28,7 @@ export function InfoPage({ page, children }: { page: InfoPageContent; children?:
   return (
     <>
       {/* Hero */}
-      <section className="bg-warm relative isolate overflow-hidden pb-12 pt-8 sm:pb-16">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-          <span className="absolute -right-24 -top-24 h-[360px] w-[360px] animate-blob rounded-full bg-brand-amber/35 blur-3xl" />
-          <span className="absolute -bottom-40 left-[-60px] h-[300px] w-[300px] animate-blob rounded-full bg-brand-sky/20 blur-3xl [animation-delay:-9s]" />
-        </div>
+      <section className="bg-brand-cream pb-16 pt-8 sm:pb-24">
         <div className="mx-auto max-w-site px-6">
           <nav aria-label="Breadcrumb" className="mb-8 text-sm text-muted">
             <ol className="flex flex-wrap items-center gap-1.5">
@@ -55,10 +51,10 @@ export function InfoPage({ page, children }: { page: InfoPageContent; children?:
 
           <div className="grid gap-10 lg:grid-cols-[1fr_380px] lg:items-start">
             <div className="animate-fade-up">
-              <p className="eyebrow bg-white/80">
+              <p className="eyebrow">
                 {page.eyebrow}
               </p>
-              <h1 className="mb-5 text-[34px] font-extrabold leading-[1.1] tracking-[-0.02em] text-brand-navy sm:text-[48px]">
+              <h1 className="display-title mb-6 text-[38px] leading-[1.08] sm:text-[56px]">
                 {page.title}
               </h1>
               <p className="mb-8 max-w-[680px] text-[17px] leading-relaxed text-muted">
@@ -76,7 +72,7 @@ export function InfoPage({ page, children }: { page: InfoPageContent; children?:
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-light !text-brand-green"
+                  className="btn-light"
                 >
                   <WhatsAppIcon className="h-[18px] w-[18px]" aria-hidden="true" />
                   Ask on WhatsApp
@@ -87,18 +83,17 @@ export function InfoPage({ page, children }: { page: InfoPageContent; children?:
             {page.facts && page.facts.length > 0 && (
               <aside
                 aria-labelledby="facts-heading"
-                className="animate-fade-up overflow-hidden rounded-[20px] bg-white shadow-lift ring-1 ring-black/[0.04] [animation-delay:150ms]"
+                className="animate-fade-up overflow-hidden rounded-[24px] border border-brand-line bg-white [animation-delay:150ms]"
               >
-                <div className="flex items-center gap-3 bg-navy-rich px-6 py-4">
-                  <span className="h-6 w-1 rounded-full bg-brand-orange" aria-hidden="true" />
-                  <h2 id="facts-heading" className="text-base font-bold tracking-wide text-white">
+                <div className="flex items-center gap-3 bg-brand-navy px-6 py-4">
+                                    <h2 id="facts-heading" className="font-serif text-[19px] font-normal text-white">
                     At a glance
                   </h2>
                 </div>
                 <dl className="space-y-1 p-3">
                   {page.facts.map((f) => (
-                    <div key={f.label} className="flex items-start gap-4 rounded-card px-3 py-3 transition hover:bg-brand-orangeBg">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-amber to-brand-orange text-white shadow-glow">
+                    <div key={f.label} className="flex items-start gap-4 rounded-card px-3 py-3 transition hover:bg-brand-cream">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-brand-orange/30 text-brand-orange">
                         <FactIcon label={f.label} />
                       </span>
                       <div className="min-w-0">
@@ -123,7 +118,7 @@ export function InfoPage({ page, children }: { page: InfoPageContent; children?:
       {children}
 
       {/* Body */}
-      <article className="bg-white py-14">
+      <article className="bg-white py-16 sm:py-24">
         <div className="mx-auto grid max-w-site grid-cols-1 gap-12 px-6 lg:grid-cols-[220px_minmax(0,1fr)]">
           {page.sections.length > 2 && (
             <nav aria-label="On this page" className="hidden lg:block">
@@ -175,11 +170,11 @@ export function InfoPage({ page, children }: { page: InfoPageContent; children?:
       {page.faq && page.faq.items.length > 0 && <FAQAccordion content={page.faq} />}
 
       {related.length > 0 && (
-        <section aria-labelledby="related-heading" className="bg-gradient-to-b from-white via-brand-orangeBg/60 to-white py-16">
+        <section aria-labelledby="related-heading" className="bg-brand-cream py-20 sm:py-24">
           <div className="mx-auto max-w-site px-6">
-            <div className="mb-10 text-center" data-reveal>
+            <div className="mb-12" data-reveal>
               <span className="eyebrow">Keep reading</span>
-              <h2 id="related-heading" className="section-title !text-[28px] sm:!text-[36px]">
+              <h2 id="related-heading" className="section-title">
                 Related reading
               </h2>
             </div>
@@ -191,9 +186,9 @@ export function InfoPage({ page, children }: { page: InfoPageContent; children?:
                   style={{ "--reveal-delay": `${i * 100}ms` } as React.CSSProperties}
                 >
                   <Link href={r.path} className="card-lift group flex h-full flex-col p-6">
-                    <span className="mb-2 text-lg font-bold text-brand-navy">{r.navLabel}</span>
+                    <span className="mb-3 font-serif text-[22px] text-brand-navy">{r.navLabel}</span>
                     <span className="text-sm leading-relaxed text-muted">{r.cardSummary}</span>
-                    <span className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-brand-orange">Read more <span aria-hidden="true" className="transition group-hover:translate-x-1">→</span></span>
+                    <span className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-brand-orange">Read more <span aria-hidden="true" className="transition group-hover:translate-x-1">→</span></span>
                   </Link>
                 </li>
               ))}
@@ -214,8 +209,7 @@ export function InfoPage({ page, children }: { page: InfoPageContent; children?:
 function Section({ section: s }: { section: InfoSection }) {
   return (
     <section id={s.id} aria-labelledby={`${s.id}-h`} className="mb-12 scroll-mt-28" data-reveal>
-      <h2 id={`${s.id}-h`} className="mb-4 flex items-center gap-3 text-2xl font-extrabold tracking-[-0.01em] text-brand-navy sm:text-[30px]">
-        <span aria-hidden="true" className="h-7 w-1.5 shrink-0 rounded-full bg-gradient-to-b from-brand-amber to-brand-orange" />
+      <h2 id={`${s.id}-h`} className="mb-5 font-serif text-[28px] font-normal leading-tight tracking-[-0.01em] text-brand-navy sm:text-[36px]">
         {s.heading}
       </h2>
       {s.paragraphs?.map((p, i) => (
@@ -235,12 +229,12 @@ function Section({ section: s }: { section: InfoSection }) {
       {s.steps && (
         <ol className="mb-4 space-y-4">
           {s.steps.map((st, i) => (
-            <li key={i} className="flex gap-4 rounded-2xl p-3 transition hover:bg-brand-orangeBg">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-amber to-brand-orange font-extrabold text-white shadow-glow">
+            <li key={i} className="flex gap-5 border-b border-brand-line pb-5 last:border-0">
+              <span className="w-10 shrink-0 font-serif text-[30px] italic leading-none text-brand-orange">
                 {i + 1}
               </span>
               <div>
-                <h3 className="mb-1 text-lg font-bold text-brand-navy">{st.title}</h3>
+                <h3 className="mb-1 font-serif text-[21px] font-normal text-brand-navy">{st.title}</h3>
                 <p className="text-[16px] leading-relaxed text-muted">
                   <RichText text={st.text} />
                 </p>
@@ -250,7 +244,7 @@ function Section({ section: s }: { section: InfoSection }) {
         </ol>
       )}
       {s.table && (
-        <div className="mb-4 overflow-x-auto rounded-2xl ring-1 ring-brand-navy/10">
+        <div className="mb-4 overflow-x-auto rounded-2xl border border-brand-line">
           <table className="w-full min-w-[520px] border-collapse text-left text-[15px]">
             {s.table.caption && <caption className="p-3 text-left text-sm text-subtle">{s.table.caption}</caption>}
             <thead className="bg-brand-navy">
@@ -264,7 +258,7 @@ function Section({ section: s }: { section: InfoSection }) {
             </thead>
             <tbody>
               {s.table.rows.map((row, i) => (
-                <tr key={i} className="border-t border-[#eee] align-top transition even:bg-surface-alt hover:bg-brand-orangeBg">
+                <tr key={i} className="border-t border-[#eee] align-top transition even:bg-brand-cream">
                   {row.map((cell, j) =>
                     j === 0 ? (
                       <th key={j} scope="row" className="px-4 py-3 font-semibold text-ink">

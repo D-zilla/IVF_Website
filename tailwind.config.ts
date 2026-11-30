@@ -26,6 +26,10 @@ const config: Config = {
           blue: "#1E4FE0",
           sky: "#6E9BFF",
           footer: "#0A1845",
+          // Warm editorial neutrals.
+          cream: "#FBF7F1",
+          sand: "#F3EADF",
+          line: "#E7DCCD",
           green: "#22B455",
         },
         // ---- Legacy aliases mapped onto the new palette ----
@@ -87,7 +91,8 @@ const config: Config = {
       },
       fontFamily: {
         sans: ["var(--font-inter)", "ui-sans-serif", "system-ui", "sans-serif"],
-        display: ["var(--font-inter)", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["var(--font-serif)", "Georgia", "serif"],
+        serif: ["var(--font-serif)", "Georgia", "serif"],
       },
       spacing: {
         section: "4rem",
@@ -119,7 +124,7 @@ const config: Config = {
       },
       keyframes: {
         "fade-up": {
-          from: { opacity: "0", transform: "translateY(24px)" },
+          from: { opacity: "0", transform: "translateY(14px)" },
           to: { opacity: "1", transform: "translateY(0)" },
         },
         marquee: {
@@ -149,7 +154,7 @@ const config: Config = {
         },
       },
       animation: {
-        "fade-up": "fade-up 0.8s cubic-bezier(0.22,1,0.36,1) both",
+        "fade-up": "fade-up 1.1s cubic-bezier(0.22,1,0.36,1) both",
         marquee: "marquee 40s linear infinite",
         "marquee-slow": "marquee 70s linear infinite",
         float: "float 6s ease-in-out infinite",
