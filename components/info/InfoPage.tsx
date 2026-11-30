@@ -81,15 +81,32 @@ export function InfoPage({ page, children }: { page: InfoPageContent; children?:
             </div>
 
             {page.facts && page.facts.length > 0 && (
-              <aside aria-labelledby="facts-heading" className="rounded-panel bg-white p-6 shadow-panel">
-                <h2 id="facts-heading" className="mb-4 text-lg font-bold text-brand-navy">
-                  At a glance
-                </h2>
-                <dl className="divide-y divide-[#eee]">
+              <aside
+                aria-labelledby="facts-heading"
+                className="overflow-hidden rounded-panel bg-white shadow-[0_18px_40px_rgba(23,37,76,0.10)] ring-1 ring-black/[0.04]"
+              >
+                <div className="flex items-center gap-3 bg-gradient-to-r from-brand-navy to-[#22336a] px-6 py-4">
+                  <span className="h-6 w-1 rounded-full bg-brand-orange" aria-hidden="true" />
+                  <h2 id="facts-heading" className="text-base font-bold tracking-wide text-white">
+                    At a glance
+                  </h2>
+                </div>
+                <dl className="space-y-1 p-3">
                   {page.facts.map((f) => (
-                    <div key={f.label} className="grid grid-cols-[120px_1fr] gap-3 py-3 text-[15px]">
-                      <dt className="font-semibold text-ink">{f.label}</dt>
-                      <dd className="text-muted">{f.value}</dd>
+                    <div key={f.label} className="flex items-start gap-4 rounded-card px-3 py-3 transition hover:bg-brand-orangeBg">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-orangeBg text-brand-orange">
+                        <FactIcon label={f.label} />
+                      </span>
+                      <div className="min-w-0">
+                        <dt className="text-[12px] font-semibold uppercase tracking-[0.08em] text-brand-orange">{f.label}</dt>
+                        <dd className="mt-0.5 text-[15px] font-semibold leading-snug text-brand-navy">
+                          {f.value.split(" · ").map((part) => (
+                            <span key={part} className="block">
+                              {part}
+                            </span>
+                          ))}
+                        </dd>
+                      </div>
                     </div>
                   ))}
                 </dl>
@@ -262,5 +279,66 @@ function Section({ section: s }: { section: InfoSection }) {
         </p>
       )}
     </section>
+  );
+}
+
+/** Picks a small icon for an "At a glance" row from its label. */
+function FactIcon({ label }: { label: string }) {
+  const l = label.toLowerCase();
+  const common = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, className: "h-5 w-5", "aria-hidden": true };
+  if (/time|cycle|duration|recovery|long|under|over|35|40/.test(l))
+    return (
+      <svg {...common}>
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" />
+      </svg>
+    );
+  if (/contact|phone|call/.test(l))
+    return (
+      <svg {...common}>
+        <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
+      </svg>
+    );
+  if (/where|based|location|kathmandu/.test(l))
+    return (
+      <svg {...common}>
+        <path d="M12 21s-7-7.5-7-12a7 7 0 0 1 14 0c0 4.5-7 12-7 12z" />
+        <circle cx="12" cy="9" r="2.5" />
+      </svg>
+    );
+  if (/who|citizen|famil|patients|help/.test(l))
+    return (
+      <svg {...common}>
+        <circle cx="9" cy="8" r="3" />
+        <path d="M3 20a6 6 0 0 1 12 0" />
+        <circle cx="17" cy="9" r="2.5" />
+        <path d="M16 14.5a5 5 0 0 1 5 5" />
+      </svg>
+    );
+  if (/first step|step|start/.test(l))
+    return (
+      <svg {...common}>
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </svg>
+    );
+  if (/procedure|laparoscopy|hysteroscopy|treat|option/.test(l))
+    return (
+      <svg {...common}>
+        <path d="M6 3v6a4 4 0 0 0 8 0V3" />
+        <path d="M10 13v3a4 4 0 0 0 8 0v-2" />
+        <circle cx="18" cy="12" r="2" />
+      </svg>
+    );
+  if (/experience|year/.test(l))
+    return (
+      <svg {...common}>
+        <path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z" />
+      </svg>
+    );
+  return (
+    <svg {...common}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M8 12.5l2.5 2.5L16 9.5" />
+    </svg>
   );
 }
