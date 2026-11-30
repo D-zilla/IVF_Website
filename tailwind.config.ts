@@ -27,9 +27,9 @@ const config: Config = {
           sky: "#6E9BFF",
           footer: "#0A1845",
           // Warm editorial neutrals.
-          cream: "#FBF7F1",
-          sand: "#F3EADF",
-          line: "#E7DCCD",
+          cream: "#FFFFFF",
+          sand: "#F5F7FB",
+          line: "#E5E8F0",
           green: "#22B455",
         },
         // ---- Legacy aliases mapped onto the new palette ----

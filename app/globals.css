@@ -8,7 +8,7 @@ html {
 }
 
 body {
-  background-color: #fbf7f1;
+  background-color: #ffffff;
   color: theme("colors.ink.DEFAULT");
   font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -82,7 +82,7 @@ body {
   }
 
   .bg-warm {
-    background-color: #f3eadf;
+    background-color: #f5f7fb;
   }
 
   .card-lift {
