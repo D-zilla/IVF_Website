@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { SpecialtiesSectionContent } from "@/lib/types";
 import { SpecialtyCard } from "./SpecialtyCard";
 
@@ -22,6 +23,16 @@ export function SpecialtiesGrid({ content }: SpecialtiesGridProps) {
             </li>
           ))}
         </ul>
+        {content.viewAll && (
+          <div className="mt-10 flex justify-center">
+            <Link
+              href={content.viewAll.href}
+              className="inline-flex items-center justify-center rounded-card bg-brand-orange px-9 py-[13px] text-base font-bold text-white shadow-[0_6px_16px_rgba(239,118,35,0.28)] transition hover:-translate-y-0.5 hover:bg-brand-orangeDark"
+            >
+              {content.viewAll.label}
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );

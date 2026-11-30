@@ -4,7 +4,7 @@
 // assistants read them as one business:
 //   WebSite  --publisher-->  MedicalBusiness  <--worksFor--  Person (experts)
 
-import type { DoctorCardContent, FAQSectionContent, SiteContent } from "./types";
+import type { DoctorCardContent, FAQSectionContent, InfoPageContent, SiteContent } from "./types";
 import { DEFAULT_OG_IMAGE, LOGO_URL, SITE_NAME, SITE_URL, absoluteUrl } from "./seo";
 
 export const ORG_ID = `${SITE_URL}/#organization`;
@@ -109,7 +109,7 @@ export function faqPageSchema(faq: FAQSectionContent) {
       name: item.question,
       acceptedAnswer: {
         "@type": "Answer",
-        text: item.answer,
+        text: stripLinks(item.answer),
       },
     })),
   };
@@ -130,5 +130,40 @@ export function breadcrumbListSchema(items: BreadcrumbItem[]) {
       name: item.name,
       item: absoluteUrl(item.url),
     })),
+  };
+}
+
+/** Strips [label](/path) link syntax so JSON-LD carries plain text. */
+function stripLinks(text: string): string {
+  return text.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, "$1");
+}
+
+/** MedicalWebPage for long-form info pages, linked to the business and website. */
+export function medicalWebPageSchema(page: InfoPageContent) {
+  const url = absoluteUrl(page.path);
+  return {
+    "@context": "https://schema.org",
+    "@type": page.medical ? "MedicalWebPage" : "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: page.meta.title,
+    headline: page.title,
+    description: page.meta.description,
+    inLanguage: "en",
+    isPartOf: { "@id": WEBSITE_ID },
+    publisher: { "@id": ORG_ID },
+    dateModified: page.updated,
+    ...(page.medical ? { audience: { "@type": "PatientsAudience" } } : {}),
+    ...(page.about
+      ? {
+          about: compact({
+            "@type": page.about.type,
+            name: page.about.name,
+            alternateName: page.about.alternateName,
+            description: page.about.description ? stripLinks(page.about.description) : undefined,
+          }),
+        }
+      : {}),
+    abstract: stripLinks(page.intro),
   };
 }

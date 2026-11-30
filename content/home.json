@@ -23,6 +23,7 @@
   },
   "specialties": {
     "heading": "Our Fertility Services",
+    "viewAll": { "label": "Explore all treatments", "href": "/treatments" },
     "items": [
       {
         "title": "Fertility Consultation",
@@ -76,6 +77,7 @@
   },
   "doctors": {
     "heading": "Our Experts",
+    "viewAll": { "label": "Meet our experts", "href": "/experts" },
     "doctors": [
       {
         "name": "Dr. Swasti Sharma",

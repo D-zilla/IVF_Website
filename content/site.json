@@ -1,7 +1,7 @@
 {
   "business": {
     "legalName": "",
-    "summary": "Alchemy IVF is a fertility consultancy in Kathmandu, Nepal. It offers fertility consultation, reproductive wellness guidance, gynaecology support and IVF treatment facilitation, helping couples choose and access the right treatment, including IVF, IUI, ICSI, donor programs and fertility preservation.",
+    "summary": "Alchemy IVF is a fertility consultancy in Kathmandu, Nepal. It offers fertility consultation, reproductive wellness guidance, gynaecology support and IVF treatment facilitation, helping couples choose and access the right treatment, including fertility testing, IUI, IVF, ICSI, laparoscopy and hysteroscopy.",
     "streetAddress": "",
     "locality": "Kathmandu",
     "region": "Bagmati",
@@ -22,8 +22,7 @@
       "IVF (in vitro fertilisation)",
       "IUI (intrauterine insemination)",
       "ICSI (intracytoplasmic sperm injection)",
-      "Donor egg and donor sperm programs",
-      "Fertility preservation (egg freezing)",
+      "Fertility testing for women and men",
       "Laparoscopy and hysteroscopy",
       "Reproductive wellness guidance",
       "Gynaecology support",
@@ -46,6 +45,10 @@
     },
     "nav": [
       { "label": "Home", "href": "/" },
+      { "label": "Treatments", "href": "/treatments" },
+      { "label": "IVF", "href": "/treatments/ivf" },
+      { "label": "International Patients", "href": "/international-patients" },
+      { "label": "About", "href": "/about" },
       { "label": "Contact", "href": "/contact" }
     ],
     "ctaLabel": "Contact Us",
@@ -62,17 +65,21 @@
       "title": "Quick Links",
       "links": [
         { "label": "Home", "href": "/" },
-        { "label": "About", "href": "/#about" },
-        { "label": "Services", "href": "/#specialties" },
-        { "label": "Contact", "href": "/contact" }
+        { "label": "About Us", "href": "/about" },
+        { "label": "Our Experts", "href": "/experts" },
+        { "label": "International Patients", "href": "/international-patients" },
+        { "label": "Contact", "href": "/contact" },
+        { "label": "Privacy Policy", "href": "/privacy-policy" }
       ]
     },
     "services": {
       "title": "Services",
       "links": [
-        { "label": "Counseling & Fertility Consultation", "href": "/contact" },
-        { "label": "Laparoscopy & Hysteroscopy", "href": "/contact" },
-        { "label": "Gestational Carrier", "href": "/contact" }
+        { "label": "IVF Treatment", "href": "/treatments/ivf" },
+        { "label": "ICSI", "href": "/treatments/icsi" },
+        { "label": "IUI Treatment", "href": "/treatments/iui" },
+        { "label": "Fertility Tests & Consultation", "href": "/treatments/fertility-testing" },
+        { "label": "Laparoscopy & Hysteroscopy", "href": "/treatments/laparoscopy-hysteroscopy" }
       ]
     },
     "contact": {
