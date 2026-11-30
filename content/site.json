@@ -68,8 +68,7 @@
         { "label": "About Us", "href": "/about" },
         { "label": "Our Experts", "href": "/experts" },
         { "label": "International Patients", "href": "/international-patients" },
-        { "label": "Contact", "href": "/contact" },
-        { "label": "Privacy Policy", "href": "/privacy-policy" }
+        { "label": "Contact", "href": "/contact" }
       ]
     },
     "services": {

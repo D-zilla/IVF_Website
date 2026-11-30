@@ -94,7 +94,7 @@ export function ConsultationForm({ content, className }: ConsultationFormProps) 
     >
       <div className="mb-6 flex items-center gap-3.5">
         <div className="h-[34px] w-[5px] rounded-[3px] bg-brand-orange" />
-        <h2 className="text-[26px] font-bold">{content.title}</h2>
+        <h2 className="text-[24px] font-bold tracking-tight text-brand-navy sm:text-[26px]">{content.title}</h2>
       </div>
 
       <form onSubmit={handleSubmit} noValidate>

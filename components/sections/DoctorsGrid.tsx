@@ -12,7 +12,7 @@ export function DoctorsGrid({ content }: DoctorsGridProps) {
       <div className="mx-auto max-w-site px-6">
         <h2
           id="doctors-heading"
-          className="mb-11 text-center text-3xl font-bold sm:text-4xl"
+          className="mx-auto mb-11 max-w-3xl text-center text-[28px] font-bold leading-tight tracking-tight text-brand-navy sm:text-[36px]"
         >
           {content.heading}
         </h2>

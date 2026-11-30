@@ -13,7 +13,7 @@ export function WhyChooseSection({ content }: WhyChooseSectionProps) {
         <div className="rounded-panel bg-gradient-to-br from-[#13245b] to-brand-blue px-7 py-12 text-white md:px-10 md:py-[50px]">
           <h2
             id="why-choose-heading"
-            className="mb-10 text-center text-[32px] font-bold"
+            className="mb-10 text-center text-[28px] font-bold leading-tight tracking-tight sm:text-[34px]"
           >
             {content.heading}
           </h2>

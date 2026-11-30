@@ -25,7 +25,7 @@ export function CTASection({ content }: CTASectionProps) {
           </div>
           <h2
             id="cta-heading"
-            className="mb-4 text-[32px] font-extrabold md:text-[38px]"
+            className="mb-4 text-[28px] font-extrabold leading-tight tracking-tight md:text-[38px]"
           >
             {content.heading}
           </h2>

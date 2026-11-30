@@ -8,7 +8,7 @@ export interface SpecialtyCardProps {
 
 export function SpecialtyCard({ item }: SpecialtyCardProps) {
   return (
-    <div className="flex h-full flex-col items-center rounded-card bg-white px-[18px] py-[30px] text-center shadow-card transition hover:-translate-y-1.5 hover:shadow-[0_14px_30px_rgba(0,0,0,0.12)]">
+    <div className="flex h-full flex-col items-center rounded-card bg-white px-[18px] py-[30px] text-center shadow-card ring-1 ring-black/[0.04] transition hover:-translate-y-1.5 hover:shadow-[0_14px_30px_rgba(0,0,0,0.12)]">
       {item.iconSrc ? (
         <Image
           src={item.iconSrc}
@@ -19,14 +19,13 @@ export function SpecialtyCard({ item }: SpecialtyCardProps) {
           className="mb-[18px] h-[60px] w-[52px]"
         />
       ) : (
-        <FeatureIcon
-          name={item.icon ?? "ivf"}
-          className="mb-[18px] h-[52px] w-[52px] text-brand-orange"
-        />
+        <span className="mb-5 flex h-[76px] w-[76px] items-center justify-center rounded-full bg-brand-orangeBg">
+          <FeatureIcon name={item.icon ?? "ivf"} className="h-[42px] w-[42px] text-brand-orange" />
+        </span>
       )}
-      <h3 className="mb-2 text-xl font-bold">{item.title}</h3>
+      <h3 className="mb-2 text-[19px] font-bold leading-snug text-brand-navy">{item.title}</h3>
       {item.description && (
-        <p className="text-[13px] leading-[1.55] text-subtle">{item.description}</p>
+        <p className="text-[14px] leading-[1.6] text-muted">{item.description}</p>
       )}
     </div>
   );

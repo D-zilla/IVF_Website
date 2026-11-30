@@ -7,10 +7,10 @@ export interface TopBarProps {
 
 export function TopBar({ content }: TopBarProps) {
   return (
-    <div className="bg-brand-orange text-white">
-      <div className="mx-auto flex h-12 max-w-site items-center justify-center gap-6 px-6 text-sm font-medium sm:gap-16 sm:text-base">
+    <div className="bg-brand-navy text-white">
+      <div className="mx-auto flex h-10 max-w-site items-center justify-center gap-6 px-6 text-[13px] font-medium sm:justify-end sm:gap-10 sm:text-sm">
         <span className="flex items-center gap-2">
-          <LocationIcon className="h-[18px] w-[18px]" aria-hidden="true" />
+          <LocationIcon className="h-4 w-4 text-brand-orange" aria-hidden="true" />
           {content.location}
         </span>
         <a
@@ -18,7 +18,7 @@ export function TopBar({ content }: TopBarProps) {
           className="flex items-center gap-2 hover:underline"
           aria-label={`${content.phone.label} ${content.phone.display}`}
         >
-          <PhoneIcon className="h-[18px] w-[18px]" aria-hidden="true" />
+          <PhoneIcon className="h-4 w-4 fill-brand-orange text-brand-orange" aria-hidden="true" />
           {content.phone.display}
         </a>
       </div>
