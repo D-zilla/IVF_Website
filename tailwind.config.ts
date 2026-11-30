@@ -15,10 +15,10 @@ const config: Config = {
       colors: {
         brand: {
           // Same hues as before, pushed to richer, more saturated shades.
-          orange: "#FF6A13",
-          orangeDark: "#E8540A",
-          orangeLight: "#FFC9A3",
-          orangeBg: "#FFF3EA",
+          orange: "#EF7723",
+          orangeDark: "#D4600F",
+          orangeLight: "#F9CBA8",
+          orangeBg: "#FEF3EA",
           amber: "#FFA23A",
           coral: "#FF5A36",
           navy: "#0F2463",
@@ -34,14 +34,14 @@ const config: Config = {
         },
         // ---- Legacy aliases mapped onto the new palette ----
         primary: {
-          DEFAULT: "#FF6A13",
-          50: "#FFF3EA",
+          DEFAULT: "#EF7723",
+          50: "#FEF3EA",
           100: "#FDE3D1",
           200: "#FDCFAF",
           300: "#F9B384",
           400: "#F39559",
-          500: "#FF6A13",
-          600: "#E8540A",
+          500: "#EF7723",
+          600: "#D4600F",
           700: "#C25A16",
           800: "#9A4711",
           900: "#6B310B",
@@ -118,8 +118,8 @@ const config: Config = {
       boxShadow: {
         card: "0 4px 18px rgba(0,0,0,0.08)",
         panel: "0 8px 30px rgba(0,0,0,0.07)",
-        glow: "0 10px 28px -6px rgba(255,106,19,0.55)",
-        "glow-lg": "0 18px 40px -8px rgba(255,106,19,0.6)",
+        glow: "0 10px 28px -6px rgba(239,119,35,0.55)",
+        "glow-lg": "0 18px 40px -8px rgba(239,119,35,0.6)",
         lift: "0 22px 44px -12px rgba(15,36,99,0.28)",
       },
       keyframes: {

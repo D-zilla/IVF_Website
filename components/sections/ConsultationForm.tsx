@@ -133,8 +133,8 @@ export function ConsultationForm({ content, className }: ConsultationFormProps) 
           type="submit"
           disabled={submitting}
           aria-busy={submitting}
-          className={`flex w-full items-center justify-center gap-2.5 rounded-card px-4 py-4 text-base font-bold text-white transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0 ${
-            sent ? "bg-brand-green" : "bg-brand-orange hover:bg-brand-orangeDark"
+          className={`w-full !py-4 !text-base disabled:cursor-not-allowed disabled:opacity-70 ${
+            sent ? "btn-green" : "btn-primary"
           }`}
         >
           {sent ? (

@@ -16,9 +16,9 @@ body {
 }
 
 :focus-visible {
-  /* brand.orange (#FF6A13) — hardcoded so the CSS language server doesn't
+  /* brand.orange (#EF7723) — hardcoded so the CSS language server doesn't
      flag the Tailwind theme() call; build resolves either way. */
-  outline: 2px solid #ff6a13;
+  outline: 2px solid #ef7723;
   outline-offset: 2px;
 }
 
@@ -35,14 +35,87 @@ body {
 
 /* ---------- Brand utilities (warm editorial) ---------- */
 @layer components {
+  /* 3D buttons: lighter top, solid "base" shadow underneath, presses down on click. */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2.5 rounded-pill bg-brand-orange px-7 py-3.5 text-[15px] font-semibold text-white transition duration-300 ease-out hover:bg-brand-orangeDark hover:shadow-[0_10px_24px_-10px_rgba(232,84,10,0.6)];
+    @apply relative inline-flex items-center justify-center gap-2.5 rounded-pill px-7 py-3.5 text-[15px] font-semibold text-white transition-all duration-150 ease-out;
+    background-image: linear-gradient(180deg, #f8964f 0%, #ef7723 55%, #e46c17 100%);
+    text-shadow: 0 1px 0 rgba(150, 60, 0, 0.35);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.45),
+      inset 0 -2px 0 rgba(150, 60, 0, 0.18),
+      0 4px 0 #c45a0c,
+      0 10px 18px -6px rgba(196, 90, 12, 0.55);
+  }
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.04);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.5),
+      inset 0 -2px 0 rgba(150, 60, 0, 0.18),
+      0 5px 0 #c45a0c,
+      0 14px 22px -6px rgba(196, 90, 12, 0.55);
+  }
+  .btn-primary:active {
+    transform: translateY(3px);
+    box-shadow:
+      inset 0 2px 4px rgba(150, 60, 0, 0.35),
+      0 1px 0 #c45a0c,
+      0 4px 8px -4px rgba(196, 90, 12, 0.5);
   }
   .btn-light {
-    @apply inline-flex items-center justify-center gap-2.5 rounded-pill border border-brand-navy/20 bg-transparent px-7 py-3.5 text-[15px] font-semibold text-brand-navy transition duration-300 hover:border-brand-navy hover:bg-white;
+    @apply inline-flex items-center justify-center gap-2.5 rounded-pill px-7 py-3.5 text-[15px] font-semibold text-brand-navy transition-all duration-150 ease-out;
+    background-image: linear-gradient(180deg, #ffffff 0%, #f3f5fa 100%);
+    box-shadow:
+      inset 0 0 0 1px rgba(15, 36, 99, 0.14),
+      inset 0 1px 0 #ffffff,
+      0 4px 0 rgba(15, 36, 99, 0.14),
+      0 10px 18px -8px rgba(15, 36, 99, 0.25);
+  }
+  .btn-light:hover {
+    transform: translateY(-1px);
+  }
+  .btn-light:active {
+    transform: translateY(3px);
+    box-shadow:
+      inset 0 0 0 1px rgba(15, 36, 99, 0.18),
+      inset 0 2px 4px rgba(15, 36, 99, 0.12),
+      0 1px 0 rgba(15, 36, 99, 0.14);
   }
   .btn-outline-light {
-    @apply inline-flex items-center justify-center gap-2.5 rounded-pill border border-white/40 px-7 py-3.5 text-[15px] font-semibold text-white transition duration-300 hover:bg-white hover:text-brand-navy;
+    @apply inline-flex items-center justify-center gap-2.5 rounded-pill px-7 py-3.5 text-[15px] font-semibold text-white transition-all duration-150 ease-out;
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 100%);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3),
+      0 4px 0 rgba(0, 0, 0, 0.35);
+  }
+  .btn-outline-light:hover {
+    transform: translateY(-1px);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.1) 100%);
+  }
+  .btn-outline-light:active {
+    transform: translateY(3px);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.35),
+      0 1px 0 rgba(0, 0, 0, 0.35);
+  }
+  .btn-green {
+    @apply relative inline-flex items-center justify-center gap-2.5 rounded-pill px-7 py-3.5 text-[15px] font-semibold text-white transition-all duration-150 ease-out;
+    background-image: linear-gradient(180deg, #3fcf74 0%, #22b455 60%, #1ea44c 100%);
+    text-shadow: 0 1px 0 rgba(0, 80, 30, 0.3);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.4),
+      0 4px 0 #178a3f,
+      0 10px 18px -6px rgba(23, 138, 63, 0.5);
+  }
+  .btn-green:hover {
+    transform: translateY(-1px);
+  }
+  .btn-green:active {
+    transform: translateY(3px);
+    box-shadow:
+      inset 0 2px 4px rgba(0, 80, 30, 0.3),
+      0 1px 0 #178a3f;
   }
   .link-arrow {
     @apply inline-flex items-center gap-2 border-b border-brand-orange/40 pb-1 text-[15px] font-semibold text-brand-navy transition hover:border-brand-orange hover:text-brand-orange;

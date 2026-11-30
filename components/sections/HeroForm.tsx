@@ -26,7 +26,7 @@ export function HeroForm({ content }: HeroFormProps) {
               href={content.whatsappCta.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex w-full items-center justify-center gap-2.5 rounded-pill bg-brand-green px-[30px] py-[15px] text-base font-semibold text-white transition hover:brightness-95"
+              className="btn-green w-full !py-[15px] !text-base"
             >
               <WhatsAppIcon className="h-[18px] w-[18px] fill-white" aria-hidden="true" />
               {content.whatsappCta.label}
