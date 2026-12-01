@@ -12,15 +12,15 @@ export function FAQAccordion({ content }: FAQAccordionProps) {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <section aria-labelledby="faq-heading" className="bg-white py-16">
-      <div className="mx-auto max-w-site px-6">
-        <h2
-          id="faq-heading"
-          className="mb-11 text-center text-3xl font-bold sm:text-4xl"
-        >
-          {content.heading}
-        </h2>
-        <div className="mx-auto grid max-w-[1080px] grid-cols-1 gap-x-[22px] gap-y-[18px] md:grid-cols-2">
+    <section aria-labelledby="faq-heading" className="bg-white py-20 sm:py-28">
+      <div className="mx-auto grid max-w-site gap-12 px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+        <div data-reveal>
+          <span className="eyebrow">{content.eyebrow ?? "FAQs"}</span>
+          <h2 id="faq-heading" className="section-title">
+            {content.heading}
+          </h2>
+        </div>
+        <div className="border-t border-brand-navy/15" data-reveal>
           {content.items.map((item, i) => (
             <FaqItem
               key={item.question}
@@ -46,32 +46,32 @@ function FaqItem({
 }) {
   const panelId = useId();
   return (
-    <div className="overflow-hidden rounded-card border border-[#eee] bg-white shadow-[0_3px_12px_rgba(0,0,0,0.05)]">
+    <div className="border-b border-brand-navy/15">
       <button
         type="button"
         onClick={onToggle}
         aria-expanded={open}
         aria-controls={panelId}
-        className="flex w-full items-center justify-between gap-3.5 px-5 py-[18px] text-left text-base font-bold"
+        className="flex w-full items-center justify-between gap-6 py-6 text-left font-serif text-[20px] leading-snug text-brand-navy transition-colors hover:text-brand-orange"
       >
         {item.question}
         <span
-          className={`flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-full border-2 border-brand-orange text-brand-orange transition-transform duration-200 ${
-            open ? "rotate-45" : ""
+          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition duration-500 ${
+            open ? "rotate-45 border-brand-orange bg-brand-orange" : "border-brand-navy/20"
           }`}
           aria-hidden="true"
         >
-          <PlusIcon className="h-3 w-3 fill-brand-orange" />
+          <PlusIcon className={`h-3 w-3 ${open ? "fill-white" : "fill-brand-orange"}`} />
         </span>
       </button>
       <div
         id={panelId}
         role="region"
-        className="grid transition-all duration-300 ease-in-out"
+        className="grid transition-all duration-500 ease-out"
         style={{ gridTemplateRows: open ? "1fr" : "0fr" }}
       >
         <div className="overflow-hidden">
-          <p className="px-5 pb-5 text-[14.5px] leading-relaxed text-muted">
+          <p className="max-w-[620px] pb-7 text-[16px] leading-[1.75] text-muted">
             {item.answer}
           </p>
         </div>

@@ -11,20 +11,18 @@ export function DoctorCard({ doctor }: DoctorCardProps) {
   const wrapperProps = doctor.href ? { href: doctor.href } : {};
 
   return (
-    <Wrapper {...wrapperProps} className="group block text-center">
-      <div className="relative mx-auto mb-4 h-[175px] w-[175px] overflow-hidden rounded-full shadow-[0_6px_18px_rgba(0,0,0,0.12)]">
+    <Wrapper {...wrapperProps} className="group block">
+      <div className="relative mb-5 aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[20px] bg-brand-sand">
         <Image
           src={doctor.image.src}
           alt={doctor.image.alt}
           fill
-          sizes="175px"
-          className="object-cover"
+          sizes="(min-width: 1024px) 270px, 50vw"
+          className="object-cover transition duration-[1.2s] ease-out group-hover:scale-105"
         />
       </div>
-      <div className="text-base font-bold group-hover:text-brand-orange">
-        {doctor.name}
-      </div>
-      <div className="mt-0.5 text-[15px] text-muted">{doctor.title}</div>
+      <div className="font-serif text-[20px] leading-snug text-brand-navy">{doctor.name}</div>
+      <div className="mt-2 inline-block rounded-pill bg-brand-orangeBg px-3 py-1 text-[12.5px] font-medium leading-snug text-brand-orangeDark">{doctor.title}</div>
     </Wrapper>
   );
 }

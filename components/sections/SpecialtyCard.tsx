@@ -4,29 +4,27 @@ import { FeatureIcon } from "@/components/ui/FeatureIcon";
 
 export interface SpecialtyCardProps {
   item: SpecialtyCardContent;
+  index?: number;
 }
 
-export function SpecialtyCard({ item }: SpecialtyCardProps) {
+export function SpecialtyCard({ item, index }: SpecialtyCardProps) {
   return (
-    <div className="flex h-full flex-col items-center rounded-card bg-white px-[18px] py-[30px] text-center shadow-card transition hover:-translate-y-1.5 hover:shadow-[0_14px_30px_rgba(0,0,0,0.12)]">
-      {item.iconSrc ? (
-        <Image
-          src={item.iconSrc}
-          alt=""
-          width={52}
-          height={60}
-          sizes="52px"
-          className="mb-[18px] h-[60px] w-[52px]"
-        />
-      ) : (
-        <FeatureIcon
-          name={item.icon ?? "ivf"}
-          className="mb-[18px] h-[52px] w-[52px] text-brand-orange"
-        />
-      )}
-      <h3 className="mb-2 text-xl font-bold">{item.title}</h3>
+    <div className="card-lift group flex h-full flex-col bg-brand-cream p-7">
+      <div className="mb-10 flex items-start justify-between">
+        {item.iconSrc ? (
+          <Image src={item.iconSrc} alt="" width={44} height={44} sizes="44px" className="h-11 w-11" />
+        ) : (
+          <FeatureIcon name={item.icon ?? "ivf"} className="h-9 w-9 text-brand-orange" />
+        )}
+        {index !== undefined && (
+          <span className="font-serif text-[15px] italic text-brand-navy/40">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+        )}
+      </div>
+      <h3 className="mb-3 font-serif text-[23px] leading-snug text-brand-navy">{item.title}</h3>
       {item.description && (
-        <p className="text-[13px] leading-[1.55] text-subtle">{item.description}</p>
+        <p className="text-[15px] leading-[1.7] text-muted">{item.description}</p>
       )}
     </div>
   );

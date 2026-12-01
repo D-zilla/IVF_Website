@@ -4,6 +4,7 @@ import { FormEvent, useRef, useState } from "react";
 import type { ConsultationFormContent, ConsultationFormField } from "@/lib/types";
 import { SendIcon, ShieldCheckIcon, PhoneIcon } from "@/components/ui/icons";
 import { Toast, type ToastVariant } from "@/components/ui/Toast";
+import { track } from "@/lib/analytics";
 
 export interface ConsultationFormProps {
   content: ConsultationFormContent;
@@ -77,6 +78,8 @@ export function ConsultationForm({ content, className }: ConsultationFormProps) 
         mode: "no-cors",
         body,
       });
+      // Conversion event. Never include the form's values here.
+      track("generate_lead", { form_name: "consultation", form_location: window.location.pathname });
       handleSuccess();
     } catch {
       setToast({ message: errorMessage, variant: "error" });
@@ -91,7 +94,7 @@ export function ConsultationForm({ content, className }: ConsultationFormProps) 
     >
       <div className="mb-6 flex items-center gap-3.5">
         <div className="h-[34px] w-[5px] rounded-[3px] bg-brand-orange" />
-        <h2 className="text-[26px] font-bold">{content.title}</h2>
+        <h2 className="text-[24px] font-bold tracking-tight text-brand-navy sm:text-[26px]">{content.title}</h2>
       </div>
 
       <form onSubmit={handleSubmit} noValidate>
@@ -130,8 +133,8 @@ export function ConsultationForm({ content, className }: ConsultationFormProps) 
           type="submit"
           disabled={submitting}
           aria-busy={submitting}
-          className={`flex w-full items-center justify-center gap-2.5 rounded-card px-4 py-4 text-base font-bold text-white transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0 ${
-            sent ? "bg-brand-green" : "bg-brand-orange hover:bg-brand-orangeDark"
+          className={`w-full !py-4 !text-base disabled:cursor-not-allowed disabled:opacity-70 ${
+            sent ? "btn-green" : "btn-primary"
           }`}
         >
           {sent ? (

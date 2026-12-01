@@ -8,41 +8,37 @@ export interface WhyChooseSectionProps {
 
 export function WhyChooseSection({ content }: WhyChooseSectionProps) {
   return (
-    <section aria-labelledby="why-choose-heading" className="bg-white py-16">
+    <section aria-labelledby="why-choose-heading" className="bg-navy-rich py-20 text-white sm:py-28">
       <div className="mx-auto max-w-site px-6">
-        <div className="rounded-panel bg-gradient-to-br from-[#13245b] to-brand-blue px-7 py-12 text-white md:px-10 md:py-[50px]">
+        <div className="mb-16 max-w-2xl" data-reveal>
+          {content.eyebrow && <span className="eyebrow-dark">{content.eyebrow}</span>}
           <h2
             id="why-choose-heading"
-            className="mb-10 text-center text-[32px] font-bold"
+            className="font-serif text-[32px] font-normal leading-[1.12] tracking-[-0.015em] sm:text-[46px]"
           >
             {content.heading}
           </h2>
-          <ul className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {content.features.map((f) => (
-              <li key={f.title} className="text-center">
-                {f.iconSrc ? (
-                  <Image
-                    src={f.iconSrc}
-                    alt=""
-                    width={46}
-                    height={54}
-                    sizes="46px"
-                    className="mx-auto mb-4 h-[54px] w-[46px]"
-                  />
-                ) : (
-                  <FeatureIcon
-                    name={f.icon ?? "care"}
-                    className="mx-auto mb-4 h-[46px] w-[46px] text-white"
-                  />
-                )}
-                <h3 className="mb-2 text-[17px] font-bold">{f.title}</h3>
-                {f.description && (
-                  <p className="text-sm leading-snug text-[#cfd7ee]">{f.description}</p>
-                )}
-              </li>
-            ))}
-          </ul>
         </div>
+        <ul className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-white/15">
+          {content.features.map((f, i) => (
+            <li
+              key={f.title}
+              data-reveal
+              style={{ "--reveal-delay": `${i * 120}ms` } as React.CSSProperties}
+              className="lg:px-8 lg:first:pl-0 lg:last:pr-0"
+            >
+              {f.iconSrc ? (
+                <Image src={f.iconSrc} alt="" width={40} height={40} sizes="40px" className="mb-6 h-10 w-10" />
+              ) : (
+                <FeatureIcon name={f.icon ?? "care"} className="mb-6 h-9 w-9 text-brand-amber" />
+              )}
+              <h3 className="mb-3 font-serif text-[22px] leading-snug">{f.title}</h3>
+              {f.description && (
+                <p className="text-[15px] leading-[1.7] text-white/70">{f.description}</p>
+              )}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

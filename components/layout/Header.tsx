@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { HeaderContent } from "@/lib/types";
 
@@ -11,6 +12,9 @@ export interface HeaderProps {
 
 export function Header({ content }: HeaderProps) {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname === href || (href === "/treatments" && pathname.startsWith("/treatments/") && pathname !== "/treatments/ivf");
   const ctaExternal = content.ctaHref.startsWith("http");
   const CtaTag = ctaExternal ? "a" : Link;
 
@@ -24,28 +28,31 @@ export function Header({ content }: HeaderProps) {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#C2C2C2] bg-white">
+    <header className="sticky top-0 z-50 border-b border-brand-line bg-brand-cream/95 backdrop-blur supports-[backdrop-filter]:bg-brand-cream/85">
       <div className="mx-auto flex h-[68px] max-w-site items-center justify-between gap-6 px-6 sm:h-[86px]">
         <Link href="/" aria-label={`${content.brand.name} home`}>
           <Image
-            src="/images/logo.png"
+            src="/images/logo.webp"
             alt={content.brand.logoAlt}
-            width={184}
-            height={50}
-            className="h-10 w-auto sm:h-[50px]"
+            width={198}
+            height={88}
+            className="h-12 w-auto sm:h-[60px]"
             priority
           />
         </Link>
 
         <nav
           aria-label="Primary"
-          className="hidden lg:flex lg:items-center lg:gap-8"
+          className="hidden lg:flex lg:items-center lg:gap-7"
         >
           {content.nav.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-ink hover:text-brand-orange"
+              aria-current={isActive(link.href) ? "page" : undefined}
+              className={`relative py-2 text-[15px] font-medium transition hover:text-brand-orange after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-brand-orange after:transition-transform ${
+                isActive(link.href) ? "text-brand-orange after:scale-x-100" : "text-ink after:scale-x-0"
+              }`}
             >
               {link.label}
             </Link>
@@ -55,7 +62,7 @@ export function Header({ content }: HeaderProps) {
         <div className="flex items-center gap-2">
           <CtaTag
             href={content.ctaHref}
-            className="inline-flex items-center justify-center rounded-card bg-brand-orange px-5 py-2.5 text-sm font-bold text-white shadow-[0_6px_16px_rgba(239,118,35,0.28)] transition hover:-translate-y-0.5 hover:bg-brand-orangeDark sm:px-[30px] sm:py-[13px] sm:text-base"
+            className="btn-primary !px-5 !py-2.5 !text-sm sm:!px-6 sm:!py-3"
           >
             {content.ctaLabel}
           </CtaTag>
@@ -84,7 +91,10 @@ export function Header({ content }: HeaderProps) {
                 <Link
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="block rounded-md px-3 py-3 text-base font-medium text-ink hover:bg-brand-orangeBg hover:text-brand-orange"
+                  aria-current={isActive(link.href) ? "page" : undefined}
+                  className={`block rounded-md px-3 py-3 text-base font-medium hover:bg-brand-orangeBg hover:text-brand-orange ${
+                    isActive(link.href) ? "bg-brand-orangeBg text-brand-orange" : "text-ink"
+                  }`}
                 >
                   {link.label}
                 </Link>
